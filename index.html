@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101823"><title>EMS Rapid Drug Dose Calculator v4.4.0</title>
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101823"><title>EMS Rapid Drug Dose Calculator v4.5.0</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 :root{color-scheme:dark;--bg:#101823;--panel:#192534;--surface:#223246;--text:#f2f6fa;--muted:#b7c7d9;--border:#42546b;--primary:#84d9ee;--primarybg:#153e50;--go:#84d9ee;--gotext:#06222c;--alert:#ffdda0;--alertbg:#42331b;--danger:#ffb6b2;--dangerbg:#4a2630}
 :root[data-theme=light]{color-scheme:light;--bg:#f0f4f8;--panel:#fff;--surface:#e8eff5;--text:#102035;--muted:#43576a;--border:#8295a6;--primary:#075c75;--primarybg:#d6f0f7;--go:#075c75;--gotext:#fff;--alert:#6b3f00;--alertbg:#fff0cf;--danger:#991b1b;--dangerbg:#ffe2df}
@@ -64,13 +64,13 @@ textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--borde
 .code-quick{border:1px solid var(--border);border-radius:9px;padding:0 7px 7px}.code-quick summary{font-size:.9rem}.code-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.code-grid button,.code-menu button{min-height:44px;padding:5px;font-size:.82rem;line-height:1.2;overflow-wrap:anywhere}.code-med{background:#164353;color:#a1e9f8}.code-int{background:#243c59;color:#e2ecff}.code-rhythm{background:#403553;color:#e6d7ff}:root[data-theme=light] .code-med{background:#d9f4f8;color:#075c75}:root[data-theme=light] .code-int{background:#dce9fa;color:#23476d}:root[data-theme=light] .code-rhythm{background:#ece4f9;color:#52377d}.code-menu{display:grid;gap:8px}.code-menu .grid{gap:5px}.code-quick .row{margin-top:5px}.code-quick .row button{font-size:.8rem;padding:5px 8px}.code-quick .quick-status{font-size:.78rem;min-height:0}.code-picker{display:grid;gap:5px}.code-picker label{font-size:.8rem;color:var(--muted)}
 [hidden]{display:none!important}
 @media(max-width:360px){.pt{grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr) 58px}.pt button{grid-column:1/-1}}
-</style></head><body><div class="wrap">
-<header><div class="top"><h1>EMS Rapid Drug Dose <small class="sub">v4.4.0</small></h1><button id="settingsBtn" class="icon" aria-label="Settings and about">⚙</button></div>
-</header>
+#appUpdate{width:100%;margin:4px 0 8px;font-weight:700}.offline-status{font-size:.86rem;color:var(--muted);margin:6px 0}.vibe-status{font-size:.82rem;color:var(--muted);margin:4px 0}</style></head><body><div class="wrap">
+<header><div class="top"><h1>EMS Rapid Drug Dose <small class="sub">v4.5.0</small></h1><button id="settingsBtn" class="icon" aria-label="Settings and about">⚙</button></div>
+<button id="appUpdate" class="go" type="button" hidden>Update available - tap to update.</button><p id="appUpdateStatus" class="offline-status" role="status" hidden></p></header>
 <div class="sticky"><button class="edu" id="disclaimerBtn">Educational reference. Not validated for patient care. Verify with your protocol and medical command.</button><form id="ptEdit" class="pt" autocomplete="off"><label>Weight<input id="weight" inputmode="decimal" type="text"></label><select id="weightUnit" aria-label="Weight unit"><option>kg</option><option>lb</option></select><label>Age<input id="age" inputmode="decimal" type="text"></label><select id="ageUnit" aria-label="Age unit"><option value="y">yr</option><option value="m">mo</option></select><button id="setPt" class="go" type="submit">Set</button><button id="skipPt" type="button">Quick reference — skip unknown age / weight</button></form>
 <div id="ptSum" class="ptsum" hidden><strong id="ptText"></strong><button id="editPt">Edit</button><button id="newPt">New</button></div><div id="ptMsg" aria-live="polite"></div>
 <nav class="tabs" aria-label="Sections"><button data-tab="drugs" class="on">Drugs</button><button data-tab="calc">Calculate</button><button data-tab="blood">Blood</button><button data-tab="log">Log</button><button id="quickLogTop" aria-label="Quick log training note">+ Log</button></nav>
-<div id="cprBar" class="cpr-bar" hidden><div class="row"><button id="cprStickyBtn" class="cpr-button" type="button">CPR 02:00</button><div class="cpr-total" role="timer" aria-label="Total code time elapsed" aria-live="off"><span class="cpr-total-label">Code time</span><strong id="cprTotal">00:00</strong></div><button id="cprPause" type="button" aria-label="ROSC — pause rhythm-check timer">ROSC</button><button id="cprStop" class="cpr-stop" type="button">Stop</button></div><p id="cprAlert" class="cpr-status" role="status" aria-live="polite"></p><p id="cprWake" class="cpr-status"></p></div></div>
+<div id="cprBar" class="cpr-bar" hidden><div class="row"><button id="cprStickyBtn" class="cpr-button" type="button">CPR 02:00</button><div class="cpr-total" role="timer" aria-label="Total code time elapsed" aria-live="off"><span class="cpr-total-label">Code time</span><strong id="cprTotal">00:00</strong></div><button id="cprPause" type="button" aria-label="ROSC — pause rhythm-check timer">ROSC</button><button id="cprStop" class="cpr-stop" type="button">Stop</button></div><p id="cprAlert" class="cpr-status" role="status" aria-live="polite"></p><p id="cprWake" class="cpr-status"></p><p id="cprVibeStatus" class="vibe-status" role="status" hidden></p></div></div>
 <main>
 <section id="drugsPanel"><input id="q" type="search" placeholder="Search drug, brand or problem" aria-label="Search drugs" autocomplete="off"><div class="scrollx" id="calls"></div><div id="list" style="display:grid;gap:8px"></div></section>
 <section id="calcPanel" hidden><div class="panel" id="calcForm"></div><div id="calcOut" aria-live="polite"></div></section>
@@ -93,7 +93,7 @@ textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--borde
 <dialog id="autoDiscardDlg"><div><h2>Discard saved training session?</h2><p>This removes the saved notes, simulated doses and timers.</p><button id="autoDiscardYes" type="button">Yes, discard</button><button data-close type="button">Cancel</button></div></dialog>
 <dialog id="sessionResumeDlg"><div><h2>Resume session</h2><p class="sub">Select a saved fictional session file or paste its session code. Files are read on this device; nothing is uploaded.</p><label class="f" for="sessionFile">Choose saved session file</label><input id="sessionFile" type="file" accept=".json,.txt,application/json,text/plain"><label class="f" for="sessionImport">Or paste session code</label><textarea id="sessionImport" rows="4" placeholder="Paste saved session code"></textarea><p id="sessionImportStatus" class="quick-status" role="status"></p><button id="sessionRestore" class="go" type="button">Resume saved session</button><button data-close>Cancel</button></div></dialog>
 <dialog id="sessionReplaceDlg"><div><h2>Replace current training session?</h2><p>This replaces the current notes, simulated doses, patient input and timers. Save the current session first if needed.</p><button id="sessionReplaceYes" class="bad" type="button">Replace session</button><button data-close>Keep current session</button></div></dialog>
-<dialog id="settings"><div><h2>Settings</h2><button id="themeBtn">Switch light / dark</button><button id="qaBtn">Run self-check</button><div id="qaOut"></div><h3>About</h3><p>Built from the Pennsylvania Statewide ALS Protocols 2023v1-2. Not validated or approved for patient care. Local policy, later protocol versions and your drug label may differ. Quick reference skips unknown patient details for educational dose review. It never estimates age or weight. Weight-dependent calculations and explicit eligibility limits still require the relevant details, and blood calculations and structured simulated dose logging require both confirmed details. Rapid training notes work without patient details and never enter dose calculations. Auto-save is on by default and keeps fictional training notes, simulated doses, timers and confirmed fictional age/weight in this browser (browser storage plus a local backup when available). Calculator inputs are not saved. Never enter real patient information. Save session exports these fictional session details; Save training exports a readable training report. Favorites, recent drugs, last-used strengths and theme are saved on this device.</p><button data-close class="go">Close</button></div></dialog>
+<dialog id="settings"><div><h2>Settings</h2><button id="themeBtn">Switch light / dark</button><button id="qaBtn">Run self-check</button><button id="vibrationTest" type="button">Test vibration</button><p id="vibrationTestStatus" class="offline-status" role="status"></p><p id="offlineStatus" class="offline-status" role="status">Checking offline files…</p><button id="settingsUpdate" class="go" type="button" hidden>Update available - tap to update.</button><div id="qaOut"></div><h3>About</h3><p>Built from the Pennsylvania Statewide ALS Protocols 2023v1-2. Not validated or approved for patient care. Local policy, later protocol versions and your drug label may differ. Quick reference skips unknown patient details for educational dose review. It never estimates age or weight. Weight-dependent calculations and explicit eligibility limits still require the relevant details, and blood calculations and structured simulated dose logging require both confirmed details. Rapid training notes work without patient details and never enter dose calculations. Auto-save is on by default and keeps fictional training notes, simulated doses, timers and confirmed fictional age/weight in this browser (browser storage plus a local backup when available). Calculator inputs are not saved. Never enter real patient information. Save session exports these fictional session details; Save training exports a readable training report. Favorites, recent drugs, last-used strengths and theme are saved on this device.</p><button data-close class="go">Close</button></div></dialog>
 <dialog id="editDlg"><div><h2>Patient details changed</h2><p>Keep prior simulated doses and rapid notes only if this is the same fictional training patient and the details are correct. Otherwise clear the log.</p><button id="editKeep" class="go">Same training patient — keep log</button><button id="editClear">Clear log for changed patient</button><button data-close>Cancel</button></div></dialog>
 <dialog id="cprPauseDlg"><div><h2 id="cprPauseTitle">Pause rhythm checks?</h2><p id="cprPauseText"></p><button id="cprPauseYes" class="go" type="button">Confirm</button><button data-close type="button">Cancel</button></div></dialog>
 <dialog id="cprStopDlg"><div><h2>End code timer?</h2><p>Stop both timers and keep the existing log.</p><button id="cprStopYes" class="bad" type="button">Stop timer</button><button data-close type="button">Keep timing</button></div></dialog>
@@ -817,7 +817,7 @@ function noteEditHistory(n){
 }
 function trainingReport(now=Date.now()){
   const items=[...rapidNotes.map(n=>({t:n.t,category:'RAPID NOTE — not used in dose checks',text:n.text,void:n.void,edits:n.edits||[]})),...log.map(x=>({t:x.t,category:x.blood?'SIMULATED BLOOD':x.rate?'SIMULATED INFUSION':'SIMULATED DOSE',text:[x.name,fmt(r3(x.amt))+' '+x.unit,x.route,x.vol,x.ind,x.flag?'FLAGGED outside protocol':null].filter(Boolean).join(' | '),void:x.void}))].sort((a,b)=>a.t-b.t);
-  return ['EMS Rapid Drug Dose Calculator v4.4.0 — TRAINING REPORT','Educational reference only. Not a clinical record or medication order.','Exported: '+new Date(now).toLocaleString()+' ('+new Date(now).toISOString()+')','Rapid notes are unverified and excluded from medication dose and repeat checks.','Total events: '+items.length+' (includes voided/corrected entries).','',...items.map(e=>new Date(e.t).toLocaleString()+' | '+(e.void?'VOIDED | ':'')+e.category+' | '+e.text.replace(/\r?\n/g,' / ')+(e.edits||[]).map(c=>' | CORRECTED '+new Date(c.t).toLocaleString()+' (previous event time: '+new Date(c.previousTime??e.t).toLocaleString()+'; previous text: '+c.previous.replace(/\r?\n/g,' / ')+')').join(''))].join('\n')
+  return ['EMS Rapid Drug Dose Calculator v4.5.0 — TRAINING REPORT','Educational reference only. Not a clinical record or medication order.','Exported: '+new Date(now).toLocaleString()+' ('+new Date(now).toISOString()+')','Rapid notes are unverified and excluded from medication dose and repeat checks.','Total events: '+items.length+' (includes voided/corrected entries).','',...items.map(e=>new Date(e.t).toLocaleString()+' | '+(e.void?'VOIDED | ':'')+e.category+' | '+e.text.replace(/\r?\n/g,' / ')+(e.edits||[]).map(c=>' | CORRECTED '+new Date(c.t).toLocaleString()+' (previous event time: '+new Date(c.previousTime??e.t).toLocaleString()+'; previous text: '+c.previous.replace(/\r?\n/g,' / ')+')').join(''))].join('\n')
 }
 function renderRapid(){
   $('trainingCount').textContent=rapidNotes.filter(x=>!x.void).length+' rapid note(s) · '+log.filter(x=>!x.void).length+' simulated dose/blood entry(ies)';
@@ -985,8 +985,35 @@ async function requestCprWake(){
   }catch{if(cprCycle&&token===cprToken)setCprWake(document.visibilityState==='visible'?'unavailable':'hidden')}
   finally{if(cprWakePending===token)cprWakePending=null}
 }
+/* Rhythm reminder haptics. The clock remains the existing elapsed-time clock. */
+const CPR_VIBE_PATTERN=[500,200,500,200,800],CPR_VIBE_REPEAT=5000;
+let cprVibeLast=null;
+const vibeSupported=()=>typeof navigator.vibrate==='function';
+function stopCprVibration(force=false){
+  if((force||cprVibeLast!==null)&&vibeSupported())try{navigator.vibrate(0)}catch{}
+  cprVibeLast=null;
+}
+function syncCprVibration(due){
+  const status=$('cprVibeStatus');
+  if(!vibeSupported()){status.textContent='Vibration not available on this device.';status.hidden=!cprCycle;return}
+  if(!due||document.visibilityState!=='visible'||$('cprPauseDlg').open||$('cprStopDlg').open){stopCprVibration();status.hidden=true;return}
+  const now=performance.now();
+  if(cprVibeLast!==null&&now-cprVibeLast<CPR_VIBE_REPEAT)return;
+  cprVibeLast=now;
+  let accepted=false;try{accepted=navigator.vibrate(CPR_VIBE_PATTERN)}catch{}
+  status.textContent=accepted?'':'Vibration blocked by browser. Visual alert remains.';status.hidden=accepted;
+}
+$('vibrationTest').onclick=()=>{
+  const status=$('vibrationTestStatus');
+  if(!vibeSupported()){status.textContent='Vibration not available on this device.';return}
+  if(cprPaused){status.textContent='Rhythm checks paused; test unavailable until resumed or stopped.';return}
+  let accepted=false;try{accepted=navigator.vibrate(CPR_VIBE_PATTERN)}catch{}
+  status.textContent=accepted?'Test vibration requested. Check your device.':'Vibration blocked by browser. Visual alert remains.';
+};
+if(!vibeSupported())$('vibrationTestStatus').textContent='Vibration not available on this device.';
 function syncCpr(){
   const active=!!cprCycle,paused=!!cprPaused,remaining=paused?cprPaused.remaining:active?cprRemaining(cprCycle):0,due=active&&!paused&&remaining<=0;
+  syncCprVibration(due);
   $('cprBar').hidden=!active;const total=cprTotalText();if($('cprTotal').textContent!==total)$('cprTotal').textContent=total;
   for(const id of ['cprLogBtn','cprStickyBtn']){
     const b=$(id),label=!active?'CPR Timer':paused?(id==='cprStickyBtn'?'Paused '+cprClock(remaining):'Paused'):due?'Rhythm check':(id==='cprStickyBtn'?'CPR ':'')+cprClock(remaining);
@@ -1002,6 +1029,7 @@ function syncCpr(){
   cprWasDue=due;
 }
 function startCprCycle(acknowledged=false,resumed=false){
+  if(acknowledged||resumed)stopCprVibration(true);
   if(!acknowledged&&!resumed)$('codeQuick').open=true;
   const wall=Date.now();
   cprCycle={wall,mono:performance.now()};if((!acknowledged&&!resumed)||!cprStarted)cprStarted={...cprCycle};cprPaused=null;cprWasDue=false;
@@ -1022,12 +1050,12 @@ function openCprPause(){
   $('cprPauseTitle').textContent=resume?'Resume rhythm checks?':'Confirm simulated ROSC?';
   $('cprPauseText').textContent=resume?'Start a new two-minute training cycle. Code time will continue.':'Pause the two-minute rhythm-check reminder. Code time will continue.';
   $('cprPauseYes').textContent=resume?'Resume CPR timer':'Confirm ROSC / Pause';
-  $('cprPauseDlg').showModal()
+  $('cprPauseDlg').showModal();stopCprVibration(true)
 }
 $('cprPause').onclick=openCprPause;
 $('cprPauseYes').onclick=()=>{
   if(!cprCycle)return;
-  $('cprPauseDlg').close();
+  $('cprPauseDlg').close();stopCprVibration(true);
   if(cprPaused){startCprCycle(false,true);return}
   const wall=Date.now(),mono=performance.now();
   cprPaused={remaining:cprRemaining(cprCycle,wall,mono)};cprWasDue=false;
@@ -1036,13 +1064,14 @@ $('cprPauseYes').onclick=()=>{
   syncCpr();renderRapid()
 };
 function resetCprTimer(){
+  stopCprVibration(true);$('cprVibeStatus').hidden=true;
   cprCycle=null;cprStarted=null;cprPaused=null;cprToken++;cprWakePending=null;releaseCprWake();
   if(cprTickId!==null){clearInterval(cprTickId);cprTickId=null}
   cprWakeState='idle';$('cprWake').textContent='';syncCpr();
   if($('cprStopDlg').open)$('cprStopDlg').close();if($('cprPauseDlg').open)$('cprPauseDlg').close()
 }
 $('cprLogBtn').onclick=cprPress;$('cprStickyBtn').onclick=cprPress;
-$('cprStop').onclick=()=>{if(cprCycle)$('cprStopDlg').showModal()};
+$('cprStop').onclick=()=>{if(cprCycle){$('cprStopDlg').showModal();stopCprVibration(true)}};
 $('cprStopYes').onclick=()=>{if(cprCycle)addRapidNote('CPR training timer stopped — total code elapsed '+cprTotalText());resetCprTimer();renderRapid()};
 document.addEventListener('visibilitychange',()=>{
   if(!cprCycle)return;
@@ -1296,5 +1325,118 @@ window.addEventListener('storage',e=>{
   catch{autoLocalOK=false;if(!autoDbOK)autoFault('Auto-save unavailable.')}
 });
 
-renderCalls();changed();initAutosave();
+/* Installable offline shell and deliberate, session-safe updates. */
+const APP_VERSION='v4.5.0',APP_CACHE_PREFIX='ems-rapid-drug-dose-calculator-shell-',APP_CACHE=APP_CACHE_PREFIX+APP_VERSION;
+const APP_FILES=['index.html','sw.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png'];
+const UPDATE_HANDOFF=autoKey+':app-update-handoff';
+let appReg=null,appWaiting=null,appUpdateRequested=false,appUpdatePreparing=false,appCacheError=false,lastUpdateCheck=0;
+const offlineStatus=message=>{$('offlineStatus').textContent=message};
+function updateMessage(message){$('appUpdateStatus').textContent=message;$('appUpdateStatus').hidden=!message}
+function showAppUpdate(worker){
+  appWaiting=worker;$('appUpdate').hidden=!worker;$('settingsUpdate').hidden=!worker;
+}
+async function verifyOfflineCache(){
+  try{
+    if(!('caches' in window)||!appReg||!navigator.serviceWorker.controller){
+      offlineStatus(appCacheError?'Offline saving failed. Try again with a connection.':'Offline files not ready. Keep this page open while connected.');return false
+    }
+    if(!(await caches.has(APP_CACHE))){offlineStatus('Offline files not saved. Reopen while connected.');return false}
+    const cache=await caches.open(APP_CACHE);
+    const all=await Promise.all(APP_FILES.map(f=>cache.match(new URL(f,appReg.scope).href)));
+    if(all.some(r=>!r||!r.ok)){offlineStatus('Offline saving incomplete. Reopen while connected.');return false}
+    offlineStatus('Offline ready');return true
+  }catch{offlineStatus('Offline saving failed. Browser storage unavailable.');return false}
+}
+function watchWorker(worker){
+  if(!worker)return;
+  const refresh=()=>{
+    if(worker.state==='installed'&&navigator.serviceWorker.controller)showAppUpdate(appReg.waiting||worker);
+    if(worker.state==='activated')verifyOfflineCache();
+    if(worker.state==='redundant'&&!appReg.active){appCacheError=true;offlineStatus('Offline saving failed. Try again with a connection.')}
+  };
+  worker.addEventListener('statechange',refresh);refresh()
+}
+async function checkAppUpdate(){
+  if(!appReg||navigator.onLine===false||Date.now()-lastUpdateCheck<60000)return;
+  lastUpdateCheck=Date.now();
+  try{await appReg.update()}catch{/* the cached version stays usable */}
+  if(appReg.waiting)showAppUpdate(appReg.waiting);
+}
+async function applyAppUpdate(){
+  if(!appWaiting||appUpdatePreparing||appUpdateRequested)return;
+  if(!autoReady||autoPending){updateMessage('Finish checking or resuming the saved session before updating.');return}
+  appUpdatePreparing=true;$('appUpdate').disabled=$('settingsUpdate').disabled=true;updateMessage('Saving session before update…');
+  try{
+    // Write the existing autosave record first, then carry a verified, one-use
+    // same-tab snapshot across the deliberate reload. This also works with
+    // autosave OFF without altering its preference or the permanent stores.
+    autoWrite(true);await autoWrites;
+    const hasSession=!!(rapidNotes.length||log.length||cprCycle||pt||savedTrainingPt||previousPt);
+    if(hasSession){
+      const raw=JSON.stringify(sessionSnapshot());parseSession(raw);
+      sessionStorage.setItem(UPDATE_HANDOFF,raw);
+      if(sessionStorage.getItem(UPDATE_HANDOFF)!==raw)throw Error('Session handoff could not be verified.');
+    }else{try{sessionStorage.removeItem(UPDATE_HANDOFF)}catch{}}
+    appUpdateRequested=true;updateMessage('Updating…');
+    appWaiting.postMessage({type:'ACTIVATE_UPDATE'});
+    setTimeout(()=>{if(appUpdateRequested){appUpdateRequested=false;appUpdatePreparing=false;$('appUpdate').disabled=$('settingsUpdate').disabled=false;try{sessionStorage.removeItem(UPDATE_HANDOFF)}catch{};updateMessage('Update not activated. Your session is still open. Try again.')}},15000);
+  }catch{
+    appUpdateRequested=false;appUpdatePreparing=false;$('appUpdate').disabled=$('settingsUpdate').disabled=false;
+    updateMessage('Could not securely carry the session into the update. No reload. Save session and try again.');
+  }
+}
+$('appUpdate').onclick=$('settingsUpdate').onclick=applyAppUpdate;
+async function initOffline(){
+  if(!('serviceWorker' in navigator)){offlineStatus('Offline saving unavailable in this browser.');return}
+  navigator.serviceWorker.addEventListener('message',e=>{
+    if(e.data?.type==='OFFLINE_INSTALL_FAILED'){appCacheError=true;verifyOfflineCache()}
+  });
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(appUpdateRequested){
+      appUpdateRequested=false;
+      // Capture any final taps made while the worker was activating.
+      try{
+        if(rapidNotes.length||log.length||cprCycle||pt||savedTrainingPt||previousPt){
+          const raw=JSON.stringify(sessionSnapshot());parseSession(raw);
+          sessionStorage.setItem(UPDATE_HANDOFF,raw);
+          if(sessionStorage.getItem(UPDATE_HANDOFF)!==raw)throw Error('Session handoff not verified');
+        }else{try{sessionStorage.removeItem(UPDATE_HANDOFF)}catch{}}
+      }catch{appUpdatePreparing=false;try{sessionStorage.removeItem(UPDATE_HANDOFF)}catch{};updateMessage('Update ready; session could not be carried over. Save session before reopening.');return}
+      stopCprVibration(true);location.reload();return
+    }
+    // First install or a different tab activating an update must not reload.
+    verifyOfflineCache()
+  });
+  try{
+    appReg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+    appReg.addEventListener('updatefound',()=>watchWorker(appReg.installing));
+    watchWorker(appReg.installing);
+    if(appReg.waiting)showAppUpdate(appReg.waiting);
+    await verifyOfflineCache();checkAppUpdate()
+  }catch{appCacheError=true;offlineStatus('Offline saving failed. Try again with a connection.')}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){verifyOfflineCache();checkAppUpdate()}});
+window.addEventListener('online',checkAppUpdate);
+window.addEventListener('pageshow',checkAppUpdate);
+$('settings').addEventListener('open',verifyOfflineCache);
+$('settingsBtn').addEventListener('click',()=>{verifyOfflineCache();checkAppUpdate()});
+document.addEventListener('click',e=>{
+  const a=e.target.closest?.('a[href]');
+  if(a&&a.href.split('#')[0]===PDF&&navigator.onLine===false){
+    e.preventDefault();alert('Protocol PDF requires an internet connection. The calculator is still available offline.');
+  }
+},true);
+async function initAppSession(){
+  await initAutosave();
+  let raw=null;try{raw=sessionStorage.getItem(UPDATE_HANDOFF)}catch{}
+  if(raw!==null){
+    try{
+      const snapshot=parseSession(raw);
+      // Consume only after the new page successfully restores it.
+      autoPending=null;if($('autoRecoverDlg').open)$('autoRecoverDlg').close();
+      restoreSession(snapshot);sessionStorage.removeItem(UPDATE_HANDOFF);autoWrite(true)
+    }catch{updateMessage('Update session could not be restored automatically. Use Resume session with your backup.')}
+  }
+}
+renderCalls();changed();initAppSession();initOffline();
 </script></body></html>
