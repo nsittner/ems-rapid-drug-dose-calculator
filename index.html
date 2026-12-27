@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101823"><title>EMS Rapid Drug Dose Calculator v4.6.1</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png">
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101823"><title>EMS Rapid Drug Dose Calculator v4.6.2</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 :root{color-scheme:dark;--bg:#101823;--panel:#192534;--surface:#223246;--text:#f2f6fa;--muted:#b7c7d9;--border:#42546b;--primary:#84d9ee;--primarybg:#153e50;--go:#84d9ee;--gotext:#06222c;--alert:#ffdda0;--alertbg:#42331b;--danger:#ffb6b2;--dangerbg:#4a2630}
 :root[data-theme=light]{color-scheme:light;--bg:#f0f4f8;--panel:#fff;--surface:#e8eff5;--text:#102035;--muted:#43576a;--border:#8295a6;--primary:#075c75;--primarybg:#d6f0f7;--go:#075c75;--gotext:#fff;--alert:#6b3f00;--alertbg:#fff0cf;--danger:#991b1b;--dangerbg:#ffe2df}
@@ -64,7 +64,7 @@ textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--borde
 .code-quick{border:1px solid var(--border);border-radius:9px;padding:0 7px 7px}.code-quick summary{font-size:.9rem}.code-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.code-grid button,.code-menu button{min-height:44px;padding:5px;font-size:.82rem;line-height:1.2;overflow-wrap:anywhere}.code-med{background:#164353;color:#a1e9f8}.code-int{background:#243c59;color:#e2ecff}.code-rhythm{background:#403553;color:#e6d7ff}:root[data-theme=light] .code-med{background:#d9f4f8;color:#075c75}:root[data-theme=light] .code-int{background:#dce9fa;color:#23476d}:root[data-theme=light] .code-rhythm{background:#ece4f9;color:#52377d}.code-menu{display:grid;gap:8px}.code-menu .grid{gap:5px}.code-quick .row{margin-top:5px}.code-quick .row button{font-size:.8rem;padding:5px 8px}.code-quick .quick-status{font-size:.78rem;min-height:0}.code-picker{display:grid;gap:5px}.code-picker label{font-size:.8rem;color:var(--muted)}
 [hidden]{display:none!important}
 @media(max-width:360px){.pt{grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr) 58px}.pt button{grid-column:1/-1}}
-#appUpdate{width:100%;margin:4px 0 8px;font-weight:700}.offline-status{font-size:.86rem;color:var(--muted);margin:6px 0}.vibe-status{font-size:.82rem;color:var(--muted);margin:4px 0}
+#appUpdate{width:100%;min-height:44px;margin:0;font-weight:800;border-radius:0;background:var(--go);color:var(--gotext)}.offline-status{font-size:.86rem;color:var(--muted);margin:6px 0}.vibe-status{font-size:.82rem;color:var(--muted);margin:4px 0}
 /* CODE is a compact alternate view of the existing training timer and quick log. */
 header{position:sticky;top:0;z-index:8;background:var(--bg)}
 .sticky{top:var(--header-height,48px)}
@@ -77,7 +77,7 @@ header{position:sticky;top:0;z-index:8;background:var(--bg)}
 #codeNav button{font-size:13px;min-height:40px;padding:4px 8px;white-space:nowrap}
 #codeNav .edu-short{margin-left:auto;color:var(--alert);background:var(--alertbg);border-color:var(--border);font-size:11px;padding:4px 6px}
 body.code-mode .sticky{padding:4px 8px}
-body.code-mode #disclaimerBtn,body.code-mode #ptEdit,body.code-mode #ptSum,body.code-mode #ptMsg,body.code-mode .tabs,body.code-mode footer,body.code-mode #appUpdate,body.code-mode #appUpdateStatus{display:none!important}
+body.code-mode #disclaimerBtn,body.code-mode #ptEdit,body.code-mode #ptSum,body.code-mode #ptMsg,body.code-mode .tabs,body.code-mode footer{display:none!important}
 body.code-mode #cprBar{margin-top:5px;padding:5px;gap:2px}
 body.code-mode #cprBar>.row{display:grid;grid-template-columns:minmax(64px,.83fr) minmax(88px,1.25fr) minmax(65px,.9fr) minmax(51px,.7fr);gap:5px;align-items:center}
 body.code-mode #cprBar #cprPause{order:0;min-width:0;padding:4px 2px;font-size:14px}
@@ -110,8 +110,8 @@ body.code-mode main{padding:7px 8px 8px}
 #codeDoseInfo{font-size:.86rem}
 @media(max-width:380px){.top h1{font-size:.86rem}#codeNav button{padding:4px 6px}#codeButtons>button{height:clamp(56px,9.5dvh,72px)}}
 </style></head><body><div class="wrap">
-<header><div class="top"><h1>EMS Rapid Drug Dose <small class="sub">v4.6.1</small></h1><button id="codeModeBtn" type="button" aria-pressed="false" aria-label="CODE">CODE</button><button id="settingsBtn" class="icon" aria-label="Settings and about">⚙</button></div>
-<button id="appUpdate" class="go" type="button" hidden>Update available - tap to update.</button><p id="appUpdateStatus" class="offline-status" role="status" hidden></p></header>
+<header><button id="appUpdate" class="go" type="button" hidden>Update available - tap to update.</button><p id="appUpdateStatus" class="offline-status" role="status" hidden></p><div class="top"><h1>EMS Rapid Drug Dose <small class="sub">v4.6.2</small></h1><button id="codeModeBtn" type="button" aria-pressed="false" aria-label="CODE">CODE</button><button id="settingsBtn" class="icon" aria-label="Settings and about">⚙</button></div>
+</header>
 <div class="sticky"><button class="edu" id="disclaimerBtn">Educational reference. Not validated for patient care. Verify with your protocol and medical command.</button><form id="ptEdit" class="pt" autocomplete="off"><label>Weight<input id="weight" inputmode="decimal" type="text"></label><select id="weightUnit" aria-label="Weight unit"><option>kg</option><option>lb</option></select><label>Age<input id="age" inputmode="decimal" type="text"></label><select id="ageUnit" aria-label="Age unit"><option value="y">yr</option><option value="m">mo</option></select><button id="setPt" class="go" type="submit">Set</button><button id="skipPt" type="button">Quick reference — skip unknown age / weight</button></form>
 <div id="ptSum" class="ptsum" hidden><strong id="ptText"></strong><button id="editPt">Edit</button><button id="newPt">New</button></div><div id="ptMsg" aria-live="polite"></div>
 <nav class="tabs" aria-label="Sections"><button data-tab="drugs" class="on">Drugs</button><button data-tab="calc">Calculate</button><button data-tab="blood">Blood</button><button data-tab="log">Log</button><button id="quickLogTop" aria-label="Quick log training note">+ Log</button></nav>
@@ -869,7 +869,7 @@ function noteEditHistory(n){
 }
 function trainingReport(now=Date.now()){
   const items=[...rapidNotes.map(n=>({t:n.t,category:'RAPID NOTE — not used in dose checks',text:n.text,void:n.void,edits:n.edits||[]})),...log.map(x=>({t:x.t,category:x.blood?'SIMULATED BLOOD':x.rate?'SIMULATED INFUSION':'SIMULATED DOSE',text:[x.name,fmt(r3(x.amt))+' '+x.unit,x.route,x.vol,x.ind,x.flag?'FLAGGED outside protocol':null].filter(Boolean).join(' | '),void:x.void}))].sort((a,b)=>a.t-b.t);
-  return ['EMS Rapid Drug Dose Calculator v4.6.1 — TRAINING REPORT','Educational reference only. Not a clinical record or medication order.','Exported: '+new Date(now).toLocaleString()+' ('+new Date(now).toISOString()+')','Rapid notes are unverified and excluded from medication dose and repeat checks.','Total events: '+items.length+' (includes voided/corrected entries).','',...items.map(e=>new Date(e.t).toLocaleString()+' | '+(e.void?'VOIDED | ':'')+e.category+' | '+e.text.replace(/\r?\n/g,' / ')+(e.edits||[]).map(c=>' | CORRECTED '+new Date(c.t).toLocaleString()+' (previous event time: '+new Date(c.previousTime??e.t).toLocaleString()+'; previous text: '+c.previous.replace(/\r?\n/g,' / ')+')').join(''))].join('\n')
+  return ['EMS Rapid Drug Dose Calculator v4.6.2 — TRAINING REPORT','Educational reference only. Not a clinical record or medication order.','Exported: '+new Date(now).toLocaleString()+' ('+new Date(now).toISOString()+')','Rapid notes are unverified and excluded from medication dose and repeat checks.','Total events: '+items.length+' (includes voided/corrected entries).','',...items.map(e=>new Date(e.t).toLocaleString()+' | '+(e.void?'VOIDED | ':'')+e.category+' | '+e.text.replace(/\r?\n/g,' / ')+(e.edits||[]).map(c=>' | CORRECTED '+new Date(c.t).toLocaleString()+' (previous event time: '+new Date(c.previousTime??e.t).toLocaleString()+'; previous text: '+c.previous.replace(/\r?\n/g,' / ')+')').join(''))].join('\n')
 }
 function renderRapid(){
   $('trainingCount').textContent=rapidNotes.filter(x=>!x.void).length+' rapid note(s) · '+log.filter(x=>!x.void).length+' simulated dose/blood entry(ies)';
@@ -1445,14 +1445,15 @@ window.addEventListener('storage',e=>{
 });
 
 /* Installable offline shell and deliberate, session-safe updates. */
-const APP_VERSION='v4.6.1',APP_CACHE_PREFIX='ems-rapid-drug-dose-calculator-shell-',APP_CACHE=APP_CACHE_PREFIX+APP_VERSION;
+const APP_VERSION='v4.6.2',APP_CACHE_PREFIX='ems-rapid-drug-dose-calculator-shell-',APP_CACHE=APP_CACHE_PREFIX+APP_VERSION;
 const APP_FILES=['index.html','sw.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png'];
 const UPDATE_HANDOFF=autoKey+':app-update-handoff';
-let appReg=null,appWaiting=null,appUpdateRequested=false,appUpdatePreparing=false,appCacheError=false,lastUpdateCheck=0;
+const APP_UPDATE_INTERVAL=30000;
+let appReg=null,appWaiting=null,appUpdateActive=false,appController=null,appUpdateRequested=false,appUpdatePreparing=false,appCacheError=false,lastUpdateCheck=-Infinity,appUpdateCheckInFlight=false;
 const offlineStatus=message=>{$('offlineStatus').textContent=message};
 function updateMessage(message){$('appUpdateStatus').textContent=message;$('appUpdateStatus').hidden=!message}
-function showAppUpdate(worker){
-  appWaiting=worker;$('appUpdate').hidden=!worker;$('settingsUpdate').hidden=!worker;
+function showAppUpdate(worker,active=false){
+  appWaiting=worker;appUpdateActive=!!worker&&active;$('appUpdate').hidden=!worker;$('settingsUpdate').hidden=!worker;
 }
 async function verifyOfflineCache(){
   try{
@@ -1475,10 +1476,14 @@ function watchWorker(worker){
   };
   worker.addEventListener('statechange',refresh);refresh()
 }
-async function checkAppUpdate(){
-  if(!appReg||navigator.onLine===false||Date.now()-lastUpdateCheck<60000)return;
-  lastUpdateCheck=Date.now();
+async function checkAppUpdate(force=false){
+  if(!appReg)return;
+  // A ready update remains visible even if signal drops.
+  if(appReg.waiting)showAppUpdate(appReg.waiting);
+  if(navigator.onLine===false||appUpdateCheckInFlight||appUpdateRequested||appUpdatePreparing||(!force&&Date.now()-lastUpdateCheck<APP_UPDATE_INTERVAL))return;
+  lastUpdateCheck=Date.now();appUpdateCheckInFlight=true;
   try{await appReg.update()}catch{/* the cached version stays usable */}
+  finally{appUpdateCheckInFlight=false}
   if(appReg.waiting)showAppUpdate(appReg.waiting);
 }
 async function applyAppUpdate(){
@@ -1496,6 +1501,9 @@ async function applyAppUpdate(){
       sessionStorage.setItem(UPDATE_HANDOFF,raw);
       if(sessionStorage.getItem(UPDATE_HANDOFF)!==raw)throw Error('Session handoff could not be verified.');
     }else{try{sessionStorage.removeItem(UPDATE_HANDOFF)}catch{}}
+    // Another tab may already have activated this update. Still require
+    // an explicit tap and the same verified handoff before reloading.
+    if(appUpdateActive){stopCprVibration(true);location.reload();return}
     appUpdateRequested=true;updateMessage('Updating…');
     appWaiting.postMessage({type:'ACTIVATE_UPDATE'});
     setTimeout(()=>{if(appUpdateRequested){appUpdateRequested=false;appUpdatePreparing=false;$('appUpdate').disabled=$('settingsUpdate').disabled=false;try{sessionStorage.removeItem(UPDATE_HANDOFF)}catch{};updateMessage('Update not activated. Your session is still open. Try again.')}},15000);
@@ -1510,7 +1518,9 @@ async function initOffline(){
   navigator.serviceWorker.addEventListener('message',e=>{
     if(e.data?.type==='OFFLINE_INSTALL_FAILED'){appCacheError=true;verifyOfflineCache()}
   });
+  appController=navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    const previous=appController;appController=navigator.serviceWorker.controller;
     if(appUpdateRequested){
       appUpdateRequested=false;
       // Capture any final taps made while the worker was activating.
@@ -1523,7 +1533,9 @@ async function initOffline(){
       }catch{appUpdatePreparing=false;try{sessionStorage.removeItem(UPDATE_HANDOFF)}catch{};updateMessage('Update ready; session could not be carried over. Export backup before reopening.');return}
       stopCprVibration(true);location.reload();return
     }
-    // First install or a different tab activating an update must not reload.
+    // First install must not cause an update prompt. If another tab
+    // activated a new controller, offer a deliberate, session-safe reload.
+    if(previous&&appController&&previous!==appController)showAppUpdate(appController,true);
     verifyOfflineCache()
   });
   try{
@@ -1531,12 +1543,14 @@ async function initOffline(){
     appReg.addEventListener('updatefound',()=>watchWorker(appReg.installing));
     watchWorker(appReg.installing);
     if(appReg.waiting)showAppUpdate(appReg.waiting);
-    await verifyOfflineCache();checkAppUpdate()
+    await verifyOfflineCache();checkAppUpdate(true);
+    // Poll only while visible; the cached app remains immediately usable.
+    setInterval(()=>{if(document.visibilityState==='visible')checkAppUpdate()},APP_UPDATE_INTERVAL)
   }catch{appCacheError=true;offlineStatus('Offline saving failed. Try again with a connection.')}
 }
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){verifyOfflineCache();checkAppUpdate()}});
-window.addEventListener('online',checkAppUpdate);
-window.addEventListener('pageshow',checkAppUpdate);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){verifyOfflineCache();checkAppUpdate(true)}});
+window.addEventListener('online',()=>checkAppUpdate(true));
+window.addEventListener('pageshow',()=>checkAppUpdate());
 $('settings').addEventListener('open',verifyOfflineCache);
 $('settingsBtn').addEventListener('click',()=>{verifyOfflineCache();checkAppUpdate()});
 document.addEventListener('click',e=>{
