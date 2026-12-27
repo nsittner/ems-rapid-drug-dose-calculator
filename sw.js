@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='v4.6.3';
+const VERSION='v4.7.0';
 const PREFIX='ems-rapid-drug-dose-calculator-shell-';
 const CACHE=PREFIX+VERSION;
 const FILES=['index.html','sw.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png'];
@@ -14,7 +14,7 @@ self.addEventListener('install',event=>{
       const responses=await Promise.all(FILES.map(file=>cache.match(url(file))));
       if(responses.some(r=>!r||!r.ok))throw Error('Incomplete offline files');
       // Avoid installing a new worker alongside HTML from an older deployment.
-      if(!(await responses[0].text()).includes('<title>EMS Rapid Drug Dose Calculator '+VERSION+'</title>'))throw Error('Version mismatch');
+      if(!(await responses[0].text()).includes('<title>Dose and Code '+VERSION+'</title>'))throw Error('Version mismatch');
     }catch(e){
       await caches.delete(CACHE);
       for(const client of await self.clients.matchAll({type:'window',includeUncontrolled:true}))client.postMessage({type:'OFFLINE_INSTALL_FAILED'});

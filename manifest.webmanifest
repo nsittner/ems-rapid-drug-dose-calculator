@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "EMS Rapid Drug Dose Calculator",
-  "short_name": "EMS Drug Calc",
+  "name": "Dose and Code",
+  "short_name": "Dose and Code",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
