@@ -78,22 +78,22 @@ textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--borde
 <div class="panel"><h3>Before you start (6095)</h3><p id="sbpRef" class="note"></p><ul><li><strong>Give for:</strong> suspected hemorrhagic shock with low SBP for age, altered mental status, poor skin perfusion, or fast or labored breathing.</li><li><strong>Not for:</strong> current cardiac arrest, shock that is not from bleeding, or a patient with capacity who refuses.</li><li><strong>Interfacility:</strong> not if vasoactive drugs, out-of-scope drugs or an advanced airway are needed or expected.</li><li>Two providers at the patient’s side: one credentialed paramedic or higher, one EMT or higher.</li><li>Low-titer O whole blood is preferred. Otherwise plasma and RBC in balanced ratios.</li><li>Do not delay transport to start blood.</li></ul><span><a data-page="128">Protocol p. 128</a></span></div>
 <div class="panel"><h3>Steps</h3><ol><li>Get consent if the patient is able.</li><li>Check IV/IO patency. The protocol prints “≥20ga”: confirm with your agency that this means 20 gauge or a larger bore.</li><li>Match product type to the order. Record product, ABO/Rh, unit number and expiration.</li><li>Take vitals and temperature.</li><li>Prime blood tubing (warmer if used). Run by gravity or pressure bag.</li><li>Vitals every 10 minutes. Watch for a reaction.</li><li>Record volume from each unit and the times.</li><li>Goals not met after the first dose: contact medical command for more.</li><li>Temperature again at the end of transport. Hand over all bags, tubing and paperwork. Report Rh-positive blood given to a female under 50.</li></ol><p class="note"><strong>TXA:</strong> not in the same line as blood products.</p><span><a data-page="129">Protocol p. 129</a></span></div>
 <div class="panel"><details><summary>Local approval and equipment</summary><p>Confirm EMS region, agency medical director approval, individual credentialing, blood bank agreements, cold-chain procedures, actual product labels, AHN/Jefferson Regional Medical Center orders and approved equipment. Local authorization has not been supplied or verified.</p></details></div><div class="panel"><h3>Transfusion reaction</h3><table><thead><tr><th>Level</th><th>Signs</th><th>Do this</th></tr></thead><tbody><tr><th>Mild</th><td>Rash or itching only, vitals not worse</td><td>Continue. Contact medical command.</td></tr><tr><th>Moderate</th><td>Rash, angioedema, stridor or wheezing, vitals stable</td><td><strong>Pause. Do not disconnect.</strong> Contact medical command.</td></tr><tr><th>Severe</th><td>Shock or hypoxia</td><td><strong>Pause. Do not disconnect.</strong> Contact medical command.</td></tr></tbody></table><p class="sub">Also watch for fever, hives, low BP, dyspnea, and unexplained back or abdominal pain.</p><span><a data-page="130">Protocol p. 130</a></span></div></section>
-<section id="logPanel" hidden><div class="panel"><div class="row cpr-log-heading"><h2 class="grow">Training log</h2><button id="cprLogBtn" type="button" class="cpr-button" aria-label="Start CPR training timer">CPR Timer</button><button id="newTraining">New session</button></div><p class="sub">Fictional training only. Do not enter patient names, identifiers, or real incident data.</p><details id="codeQuick" class="code-quick"><summary>Cardiac arrest quick log</summary><div class="code-grid" id="codeButtons"><button type="button" class="code-med" data-code-note="Epinephrine noted — dose not recorded">Epi</button><button type="button" class="code-med" data-code-note="Amiodarone noted — dose not recorded">Amio</button><button type="button" class="code-med" data-code-menu="codeMedsDlg">Other Meds</button><button type="button" class="code-int" data-code-menu="codeAccessDlg">IV / IO</button><button type="button" class="code-int" data-code-note="Shock noted — energy not recorded">Shock</button><button type="button" class="code-int" data-code-note="Intubation noted">Intubated</button><button type="button" class="code-int" data-code-note="Advanced airway noted">Adv. airway</button><button type="button" class="code-rhythm" data-code-note="Ventricular fibrillation noted">VFib</button><button type="button" class="code-rhythm" data-code-note="Pulseless ventricular tachycardia noted">pVT</button><button type="button" class="code-rhythm" data-code-note="Asystole noted">Asystole</button><button type="button" class="code-rhythm" data-code-note="Pulseless electrical activity noted">PEA</button><button type="button" class="code-rhythm" data-code-menu="codeRhythmDlg">Other Rhythm</button></div><div class="row"><p class="quick-status grow" id="codeStatus" aria-live="polite"></p><button id="codeUndo" type="button" hidden>Undo last</button></div></details><p class="sub">CPR Timer: training reminder only. Code time continues through ROSC until stopped. Keep the page visible; background or locked-screen alerts may be delayed or lost.</p><div class="rapid-controls"><button id="quickLogMain" class="go">+ Rapid log</button><button id="saveTraining">Save training</button></div><div class="rapid-controls"><button id="saveSession" type="button">Save session</button><button id="resumeSession" type="button">Resume session</button></div><p id="sessionStatus" class="quick-status" role="status"></p><button id="autoToggle" type="button" style="width:100%">Auto-save: Off</button><p id="autoStatus" class="quick-status" role="status"></p><p id="trainingCount" class="sub"></p></div>
+<section id="logPanel" hidden><div class="panel"><div class="row cpr-log-heading"><h2 class="grow">Training log</h2><button id="cprLogBtn" type="button" class="cpr-button" aria-label="Start CPR training timer">CPR Timer</button><button id="newTraining">New session</button></div><p class="sub">Fictional training only. Auto-save is on by default. No real patient or incident data.</p><details id="codeQuick" class="code-quick"><summary>Cardiac arrest quick log</summary><div class="code-grid" id="codeButtons"><button type="button" class="code-med" data-code-note="Epinephrine noted — dose not recorded">Epi</button><button type="button" class="code-med" data-code-note="Amiodarone noted — dose not recorded">Amio</button><button type="button" class="code-med" data-code-menu="codeMedsDlg">Other Meds</button><button type="button" class="code-int" data-code-menu="codeAccessDlg">IV / IO</button><button type="button" class="code-int" data-code-note="Shock noted — energy not recorded">Shock</button><button type="button" class="code-int" data-code-note="Intubation noted">Intubated</button><button type="button" class="code-int" data-code-note="Advanced airway noted">Adv. airway</button><button type="button" class="code-rhythm" data-code-note="Ventricular fibrillation noted">VFib</button><button type="button" class="code-rhythm" data-code-note="Pulseless ventricular tachycardia noted">pVT</button><button type="button" class="code-rhythm" data-code-note="Asystole noted">Asystole</button><button type="button" class="code-rhythm" data-code-note="Pulseless electrical activity noted">PEA</button><button type="button" class="code-rhythm" data-code-menu="codeRhythmDlg">Other Rhythm</button></div><div class="row"><p class="quick-status grow" id="codeStatus" aria-live="polite"></p><button id="codeUndo" type="button" hidden>Undo last</button></div></details><p class="sub">CPR Timer: training reminder only. Code time continues through ROSC until stopped. Keep the page visible; background or locked-screen alerts may be delayed or lost.</p><div class="rapid-controls"><button id="quickLogMain" class="go">+ Rapid log</button><button id="saveTraining">Save training</button></div><div class="rapid-controls"><button id="saveSession" type="button">Save session</button><button id="resumeSession" type="button">Resume session</button></div><p id="sessionStatus" class="quick-status" role="status"></p><button id="autoToggle" type="button" style="width:100%">Auto-save: On</button><p id="autoStatus" class="quick-status" role="status"></p><p id="trainingCount" class="sub"></p></div>
 <div class="panel"><h3>Rapid notes</h3><p class="sub">Available without age or weight. Timestamped on entry; never counted toward medication dose or repeat checks.</p><div id="rapidList" style="display:grid;gap:8px"></div></div>
 <div class="panel"><h3>Simulated dose history</h3><div id="logList" style="display:grid;gap:8px"></div></div>
-<div class="panel"><details id="priorBox"><summary>Add a simulated earlier dose</summary><div id="priorForm" style="display:grid;gap:9px"></div></details></div><p class="sub">With auto-save off, the log stays in memory until New, reload or close. Auto-save on saves fictional training sessions in this browser only. Save session makes a manual backup; Resume session opens it. Save training exports a readable report.</p></section>
+<div class="panel"><details id="priorBox"><summary>Add a simulated earlier dose</summary><div id="priorForm" style="display:grid;gap:9px"></div></details></div><p class="sub">Auto-save is on by default for fictional training sessions, including confirmed fictional age and weight. Turn off auto-save to keep the log only in memory. Save session makes a manual backup; Resume session opens it. Save training exports a readable report.</p></section>
 </main><footer>PA Statewide ALS Protocols 2023v1-2, effective 03/31/2024. <a data-page="1">Open the PDF</a></footer></div>
 <dialog id="codeRhythmDlg" aria-labelledby="codeRhythmTitle"><div class="code-menu"><h2 id="codeRhythmTitle">Other rhythm</h2><div class="grid"><button type="button" class="code-rhythm" data-code-note="Sinus rhythm noted">Sinus rhythm</button><button type="button" class="code-rhythm" data-code-note="Sinus bradycardia noted">Sinus bradycardia</button><button type="button" class="code-rhythm" data-code-note="Sinus tachycardia noted">Sinus tachycardia</button><button type="button" class="code-rhythm" data-code-note="A-Fib noted">A-Fib</button><button type="button" class="code-rhythm" data-code-note="A-Flutter noted">A-Flutter</button><button type="button" class="code-rhythm" data-code-note="SVT noted">SVT</button><button type="button" class="code-rhythm" data-code-note="VT with pulse noted">VT with pulse</button><button type="button" class="code-rhythm" data-code-note="Paced rhythm noted">Paced rhythm</button><button type="button" class="code-rhythm" data-code-note="Heart block noted">Heart block</button><button type="button" class="code-rhythm" data-code-note="Unknown noted">Unknown</button></div><button data-close type="button">Cancel</button></div></dialog><dialog id="codeMedsDlg" aria-labelledby="codeMedsTitle"><div class="code-menu"><h2 id="codeMedsTitle">Other meds</h2><p class="sub">Notes only; not a treatment or dose recommendation.</p><div class="grid"><button type="button" class="code-med" data-code-note="Lidocaine noted — dose not recorded">Lidocaine</button><button type="button" class="code-med" data-code-note="Magnesium sulfate noted — dose not recorded">Magnesium</button><button type="button" class="code-med" data-code-note="Sodium bicarbonate noted — dose not recorded">Sodium Bicarb</button><button type="button" class="code-med" data-code-note="Calcium chloride noted — dose not recorded">Calcium Chloride</button><button type="button" class="code-med" data-code-note="Normal saline noted — volume not recorded">Normal Saline</button><button id="codeOtherMed" class="code-med" type="button">Other Medication</button></div><h3>Post-ROSC</h3><div class="grid"><button type="button" class="code-med" data-code-note="Push-dose epinephrine noted — dose not recorded">Push-dose epinephrine</button><button type="button" class="code-med" data-code-note="Norepinephrine noted — dose not recorded">Norepinephrine</button><button type="button" class="code-med" data-code-note="Dopamine noted — dose not recorded">Dopamine</button><button type="button" class="code-med" data-code-note="Dextrose noted — dose not recorded">Dextrose</button></div><button data-close type="button">Cancel</button></div></dialog><dialog id="codeAccessDlg" aria-labelledby="codeAccessTitle"><div class="code-menu"><h2 id="codeAccessTitle">IV / IO</h2><div class="code-picker"><label>Type</label><div class="grid" id="codeAccessType"><button type="button" data-access-type="IV" aria-pressed="false">IV</button><button type="button" data-access-type="IO" aria-pressed="false">IO</button></div><label>Side</label><div class="code-grid" id="codeAccessSide"><button type="button" data-access-side="Left" aria-pressed="false">Left</button><button type="button" data-access-side="Right" aria-pressed="false">Right</button><button type="button" data-access-side="Unspecified" aria-pressed="false">Unspecified</button></div><label>Location</label><div id="codeAccessSites" class="grid"><p class="sub">Select IV or IO.</p></div></div><button id="codeAccessConfirm" class="go" type="button" disabled>Confirm &amp; log</button><button data-close type="button">Cancel</button></div></dialog><dialog id="rapidIvDlg"><div><h2>IV placement</h2><label class="f">Gauge</label><div id="ivGauge" class="code-grid" role="group" aria-label="IV gauge"></div><label class="f">Side</label><div id="ivSide" class="code-grid" role="group" aria-label="IV side"></div><label class="f">Location</label><div id="ivSite" class="code-grid" role="group" aria-label="IV location"></div><button id="ivConfirm" class="go" type="button" disabled>Confirm &amp; log</button><button data-close type="button">Cancel</button></div></dialog>
 <dialog id="rapidO2Dlg"><div><h2>Oxygen / ETCO₂</h2><label class="f">Device</label><div id="o2Device" class="code-grid" role="group" aria-label="Oxygen device"></div><div id="o2FlowBox"><label class="f" for="o2Flow">Flow (L/min, optional)</label><input id="o2Flow" type="number" inputmode="decimal" min="0" step="any" placeholder="Not recorded"></div><label class="check"><input id="etMonitor" type="checkbox">ETCO₂ monitoring</label><div id="etReadingBox" hidden><label class="f" for="etReading">ETCO₂ reading (mmHg, optional)</label><input id="etReading" type="number" min="0" step="any" inputmode="decimal" placeholder="Not recorded"></div><p id="o2Status" class="quick-status" role="status"></p><button id="o2Confirm" class="go" type="button" disabled>Confirm &amp; log</button><button data-close type="button">Cancel</button></div></dialog><dialog id="rapidDlg"><div><h2>Rapid training log</h2><p class="sub">No age or weight required. Tap an observed training event or type your own. No real patient information.</p><div id="rapidChips" class="rapid-controls"><button id="rapidIv" class="code-int" type="button">IV placement</button><button id="rapidO2" class="code-int" type="button">O₂ / ETCO₂</button><button data-event="CPR started">CPR started</button><button data-event="Rhythm check">Rhythm check</button><button data-event="Shock delivered">Shock delivered</button><button data-event="ROSC noted">ROSC noted</button></div><form id="rapidForm" autocomplete="off" style="display:grid;gap:8px"><label class="f" for="rapidText">Event or note</label><textarea id="rapidText" maxlength="500" placeholder="e.g. rhythm, simulated medication, time-sensitive observation"></textarea><button class="go" id="rapidAdd" type="submit">Add timestamped note</button></form><p class="quick-status" id="rapidStatus" aria-live="polite"></p><button id="rapidDone">Back to scenario</button><button id="rapidView">View training log</button></div></dialog>
 <dialog id="noteEditDlg" aria-labelledby="noteEditHeading"><div><h2 id="noteEditHeading">Edit rapid note</h2><p class="sub" id="noteEditTime"></p><form id="noteEditForm" autocomplete="off" style="display:grid;gap:8px"><label class="f" for="noteEditDateTime">Event date and time (local)<input id="noteEditDateTime" type="datetime-local" step="1"></label><label class="f" for="noteEditText">Event or note</label><textarea id="noteEditText" maxlength="500"></textarea><p id="noteEditStatus" class="rapid-flag" aria-live="polite"></p><button class="go" type="submit">Save correction</button><button type="button" data-close>Cancel</button></form></div></dialog>
 <dialog id="saveDlg"><div><h2>Save training</h2><p class="sub">Fictional training report only. No confirmed age or weight is exported. Review your free-text notes for identifiers before saving. Nothing is uploaded or stored automatically.</p><label class="f" for="trainingExport">Session report (chronological)</label><textarea id="trainingExport" class="export-preview" readonly></textarea><button id="downloadTraining" class="go">Download .txt report</button><button id="copyTraining">Copy report</button><p id="exportStatus" class="quick-status" aria-live="polite"></p><p class="sub">If your browser blocks downloads or copy inside an embed, select and copy the report manually, or open the calculator in full screen before starting a future scenario.</p><button data-close>Close</button></div></dialog>
-<dialog id="sessionSaveDlg"><div><h2>Save session</h2><p class="sub">Fictional training only. No age or weight is saved. Check notes for identifiers. Download the file or copy the session code.</p><button id="sessionDownload" class="go" type="button">Download session file</button><button id="sessionCopy" type="button">Copy session code</button><label class="f" for="sessionExport">Session code (backup)</label><textarea id="sessionExport" class="export-preview" readonly></textarea><p id="sessionSaveStatus" class="quick-status" role="status"></p><button data-close>Close</button></div></dialog>
+<dialog id="sessionSaveDlg"><div><h2>Save session</h2><p class="sub">Fictional training only. Confirmed fictional age and weight are included when available. Check notes for identifiers. Download the file or copy the session code.</p><button id="sessionDownload" class="go" type="button">Download session file</button><button id="sessionCopy" type="button">Copy session code</button><label class="f" for="sessionExport">Session code (backup)</label><textarea id="sessionExport" class="export-preview" readonly></textarea><p id="sessionSaveStatus" class="quick-status" role="status"></p><button data-close>Close</button></div></dialog>
 <dialog id="autoConsentDlg"><div><h2 id="autoConsentTitle">Auto-save</h2><p id="autoConsentText"></p><button id="autoConsentYes" class="go" type="button">Enable auto-save</button><button data-close type="button">Cancel</button></div></dialog>
-<dialog id="autoRecoverDlg"><div><h2>Resume saved training session?</h2><p>A fictional session was automatically saved on this device.</p><button id="autoResume" class="go" type="button">Resume session</button><button id="autoDiscard" type="button">Start new</button></div></dialog>
+<dialog id="autoRecoverDlg"><div><h2>Resume saved training session?</h2><p>A fictional session was automatically saved on this device. Resume restores saved notes, timers, and fictional age/weight if available.</p><button id="autoResume" class="go" type="button">Resume session</button><button id="autoDiscard" type="button">Start new</button></div></dialog>
 <dialog id="autoDiscardDlg"><div><h2>Discard saved training session?</h2><p>This removes the saved notes, simulated doses and timers.</p><button id="autoDiscardYes" type="button">Yes, discard</button><button data-close type="button">Cancel</button></div></dialog>
 <dialog id="sessionResumeDlg"><div><h2>Resume session</h2><p class="sub">Select a saved fictional session file or paste its session code. Files are read on this device; nothing is uploaded.</p><label class="f" for="sessionFile">Choose saved session file</label><input id="sessionFile" type="file" accept=".json,.txt,application/json,text/plain"><label class="f" for="sessionImport">Or paste session code</label><textarea id="sessionImport" rows="4" placeholder="Paste saved session code"></textarea><p id="sessionImportStatus" class="quick-status" role="status"></p><button id="sessionRestore" class="go" type="button">Resume saved session</button><button data-close>Cancel</button></div></dialog>
 <dialog id="sessionReplaceDlg"><div><h2>Replace current training session?</h2><p>This replaces the current notes, simulated doses, patient input and timers. Save the current session first if needed.</p><button id="sessionReplaceYes" class="bad" type="button">Replace session</button><button data-close>Keep current session</button></div></dialog>
-<dialog id="settings"><div><h2>Settings</h2><button id="themeBtn">Switch light / dark</button><button id="qaBtn">Run self-check</button><div id="qaOut"></div><h3>About</h3><p>Built from the Pennsylvania Statewide ALS Protocols 2023v1-2. Not validated or approved for patient care. Local policy, later protocol versions and your drug label may differ. Quick reference skips unknown patient details for educational dose review. It never estimates age or weight. Weight-dependent calculations and explicit eligibility limits still require the relevant details, and blood calculations and structured simulated dose logging require both confirmed details. Rapid training notes work without patient details and never enter dose calculations. Patient details stay in memory. Optional auto-save keeps fictional training notes, simulated doses and timers in this browser, not age, weight or calculator inputs. No real patient information. Save session and Save training explicitly export fictional training data without age or weight. Favorites, recent drugs, last-used strengths and theme are saved on this device.</p><button data-close class="go">Close</button></div></dialog>
+<dialog id="settings"><div><h2>Settings</h2><button id="themeBtn">Switch light / dark</button><button id="qaBtn">Run self-check</button><div id="qaOut"></div><h3>About</h3><p>Built from the Pennsylvania Statewide ALS Protocols 2023v1-2. Not validated or approved for patient care. Local policy, later protocol versions and your drug label may differ. Quick reference skips unknown patient details for educational dose review. It never estimates age or weight. Weight-dependent calculations and explicit eligibility limits still require the relevant details, and blood calculations and structured simulated dose logging require both confirmed details. Rapid training notes work without patient details and never enter dose calculations. Auto-save is on by default and keeps fictional training notes, simulated doses, timers and confirmed fictional age/weight in this browser (browser storage plus a local backup when available). Calculator inputs are not saved. Never enter real patient information. Save session exports these fictional session details; Save training exports a readable training report. Favorites, recent drugs, last-used strengths and theme are saved on this device.</p><button data-close class="go">Close</button></div></dialog>
 <dialog id="editDlg"><div><h2>Patient details changed</h2><p>Keep prior simulated doses and rapid notes only if this is the same fictional training patient and the details are correct. Otherwise clear the log.</p><button id="editKeep" class="go">Same training patient — keep log</button><button id="editClear">Clear log for changed patient</button><button data-close>Cancel</button></div></dialog>
 <dialog id="cprPauseDlg"><div><h2 id="cprPauseTitle">Pause rhythm checks?</h2><p id="cprPauseText"></p><button id="cprPauseYes" class="go" type="button">Confirm</button><button data-close type="button">Cancel</button></div></dialog>
 <dialog id="cprStopDlg"><div><h2>End code timer?</h2><p>Stop both timers and keep the existing log.</p><button id="cprStopYes" class="bad" type="button">Stop timer</button><button data-close type="button">Keep timing</button></div></dialog>
@@ -637,7 +637,7 @@ function bloodIssues(kg,product,order,uv,units,hist=[]){const o=[],s=bloodRef(kg
 function readPt(){const w=num($('weight').value),a=num($('age').value);return {kg:$('weightUnit').value==='lb'?w/2.20462262185:w,age:$('ageUnit').value==='m'?a/12:a}}
 function ageText(a){return a<2&&a>0?fmt(a*12)+' mo':fmt(a)+' y'}
 function msg(html){$('ptMsg').innerHTML=html}
-function confirmPt(p){importedTraining=false;quickPt=null;pt=p;previousPt=p;awaitingPt=null;$('ptEdit').hidden=true;$('ptSum').hidden=false;$('ptText').textContent=fmt(p.kg)+' kg · '+ageText(p.age)+' · '+(p.age<15?'Peds':'Adult');
+function confirmPt(p){savedTrainingPt=null;importedTraining=false;quickPt=null;pt=p;previousPt=p;awaitingPt=null;$('ptEdit').hidden=true;$('ptSum').hidden=false;$('ptText').textContent=fmt(p.kg)+' kg · '+ageText(p.age)+' · '+(p.age<15?'Peds':'Adult');
   msg(weightWarn(p.age,p.kg)?'<p class="warn">Weight is unusual for this age. Check kg or lb.</p>':'');document.activeElement?.blur?.();changed()}
 $('ptEdit').onsubmit=e=>{e.preventDefault();const p=readPt();if(!pos(p.kg)||p.kg>400||!Number.isFinite(p.age)||p.age<0||p.age>120)return msg('<p class="warn">Enter a weight (up to 400 kg) and age (0–120).</p>');
   if((log.length||rapidNotes.length)&&(importedTraining||previousPt&&(!near(p.kg,previousPt.kg)||!near(p.age,previousPt.age)))){awaitingPt=p;$('editDlg').showModal();return}confirmPt(p)};
@@ -657,7 +657,7 @@ $('editPt').onclick=()=>{if(pt)previousPt=pt;pt=null;quickPt=null;$('ptEdit').hi
 $('newPt').onclick=()=>{$('newDlg').showModal()};
 $('newTraining').onclick=$('newPt').onclick;
 $('newYes').onclick=()=>{$('newDlg').close();newPatient()};
-function newPatient(){importedTraining=false;resetCprTimer();$('codeQuick').open=false;$('sessionStatus').textContent='';pt=null;quickPt=null;previousPt=null;awaitingPt=null;log=[];rapidNotes=[];rapidNext=1;$('rapidText').value='';$('rapidStatus').textContent='';$('trainingExport').value='';$('exportStatus').textContent='';sel=null;bagIn={};seq='first';mode='bolus';supply='conc';$('weight').value='';$('age').value='';$('weightUnit').value='kg';$('ageUnit').value='y';$('ptEdit').hidden=false;$('ptSum').hidden=true;msg('');changed();show('drugs')}
+function newPatient(){savedTrainingPt=null;importedTraining=false;resetCprTimer();$('codeQuick').open=false;$('sessionStatus').textContent='';pt=null;quickPt=null;previousPt=null;awaitingPt=null;log=[];rapidNotes=[];rapidNext=1;$('rapidText').value='';$('rapidStatus').textContent='';$('trainingExport').value='';$('exportStatus').textContent='';sel=null;bagIn={};seq='first';mode='bolus';supply='conc';$('weight').value='';$('age').value='';$('weightUnit').value='kg';$('ageUnit').value='y';$('ptEdit').hidden=false;$('ptSum').hidden=true;msg('');changed();show('drugs')}
 function changed(){renderList();renderCalc();renderBlood();renderLog()}
 function show(t){tab=t;document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('on',b.dataset.tab===t);b.setAttribute('aria-current',b.dataset.tab===t)});for(const n of ['drugs','calc','blood','log'])$(n+'Panel').hidden=n!==t;if(t==='drugs')renderList();if(t==='log')renderLog();window.scrollTo(0,0)}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
@@ -1091,9 +1091,9 @@ function qaTests(){const T=[],eq=(n,a,b)=>T.push({n,want:a,got:b,ok:typeof a==='
   eq('Adult adenosine repeat route is IV only','IV rapid push',routesFor(DATA.presets.find(p=>p.id===1),'repeat')[0]);return T}
 $('qaBtn').onclick=()=>{const t=qaTests(),b=t.filter(x=>!x.ok).length;$('qaOut').innerHTML='<p><strong>'+(b?b+' of '+t.length+' checks failed. Do not use this copy.':'All '+t.length+' checks passed.')+'</strong></p><table><thead><tr><th>Check</th><th>Expected</th><th>Got</th></tr></thead><tbody>'+t.map(x=>'<tr'+(x.ok?'':' class="bad"')+'><td>'+esc(x.n)+'</td><td>'+esc(x.want===true?'yes':x.want===null?'none':x.want)+'</td><td>'+esc(x.got===true?'yes':x.got===null?'none':typeof x.got==='number'?fmt(x.got):x.got)+(x.ok?' ✓':' ✗')+'</td></tr>').join('')+'</tbody></table>'};
 
-/* Explicit portable fictional training session. No browser persistence, patient details or external service. */
+/* Explicit portable fictional training session. No external service. */
 const SESSION_KIND='ems-fictional-training',SESSION_MAX=4000000;
-let sessionPending=null,sessionFileToken=0;
+let sessionPending=null,sessionFileToken=0,savedTrainingPt=null;
 const dateOK=v=>Number.isFinite(v)&&Number.isFinite(new Date(v).getTime());
 const textOK=v=>typeof v==='string'&&v.trim().length>0&&v.length<=500;
 const optText=v=>v==null||typeof v==='string'&&v.length<=1000;
@@ -1102,7 +1102,8 @@ const sessionDose=({drug,name,amt,unit,t,ind,route,vol,iv,flag,rate,blood,void:g
 const sessionNote=({id,text,t,void:gone,edits})=>({id,text,t,void:gone,edits:edits.map(({t,previous,previousTime})=>({t,previous,previousTime}))});
 function sessionSnapshot(){
   const at=Date.now(),mono=performance.now(),snapshot=c=>c?{wall:c.wall,elapsed:cprElapsed(c,at,mono)}:null;
-  return {kind:SESSION_KIND,v:1,at,notes:rapidNotes.map(sessionNote),doses:log.map(sessionDose),last:lastCodeNote?.id??null,cycle:snapshot(cprCycle),started:snapshot(cprStarted),paused:cprPaused?.remaining??null}
+  const p=pt||savedTrainingPt||previousPt;const trainingPatient=p&&Number.isFinite(p.kg)&&p.kg>0&&p.kg<=400&&Number.isFinite(p.age)&&p.age>=0&&p.age<=120?{kg:p.kg,age:p.age}:null;
+  return {kind:SESSION_KIND,v:1,at,notes:rapidNotes.map(sessionNote),doses:log.map(sessionDose),last:lastCodeNote?.id??null,cycle:snapshot(cprCycle),started:snapshot(cprStarted),paused:cprPaused?.remaining??null,trainingPatient}
 }
 function parseSession(raw){
   if(typeof raw!=='string'||!raw.trim()||raw.length>SESSION_MAX)throw Error('Choose a saved session file or paste its code (up to 4 MB).');
@@ -1110,13 +1111,14 @@ function parseSession(raw){
   const timer=c=>c===null||c&&dateOK(c.wall)&&Number.isFinite(c.elapsed)&&c.elapsed>=0&&c.elapsed<=1e12;
   if(!(s&&s.kind===SESSION_KIND&&s.v===1&&dateOK(s.at)&&Array.isArray(s.notes)&&Array.isArray(s.doses)&&
     s.notes.every(n=>n&&Number.isSafeInteger(n.id)&&n.id>0&&n.id<Number.MAX_SAFE_INTEGER&&textOK(n.text)&&dateOK(n.t)&&typeof n.void==='boolean'&&Array.isArray(n.edits)&&n.edits.every(e=>e&&dateOK(e.t)&&textOK(e.previous)&&dateOK(e.previousTime)))&&
+    (s.trainingPatient==null||typeof s.trainingPatient==='object'&&Number.isFinite(s.trainingPatient.kg)&&s.trainingPatient.kg>0&&s.trainingPatient.kg<=400&&Number.isFinite(s.trainingPatient.age)&&s.trainingPatient.age>=0&&s.trainingPatient.age<=120)&&
     new Set(s.notes.map(n=>n.id)).size===s.notes.length&&
     s.doses.every(x=>x&&(x.drug==='blood'||typeof x.drug==='string'&&!!drugOf(x.drug))&&typeof x.name==='string'&&x.name.length<=200&&Number.isFinite(x.amt)&&x.amt>0&&typeof x.unit==='string'&&x.unit.length<=100&&dateOK(x.t)&&optText(x.ind)&&optText(x.route)&&optText(x.vol)&&(x.iv==null||Number.isFinite(x.iv)&&x.iv>=0)&&[x.flag,x.rate,x.blood,x.void].every(optBool))&&
     (s.last===null||s.notes.some(n=>n.id===s.last))&&timer(s.cycle)&&timer(s.started)&&!!s.cycle===!!s.started&&
     (s.paused===null||s.cycle&&Number.isFinite(s.paused)&&s.paused>=0&&s.paused<=CPR_CYCLE_MS)))throw Error('Invalid or unsupported fictional training session. Current session was not changed.');
-  // Allow only the known fields: do not retain unknown properties, patient details or executable material.
+  // Allow only the known fields: do not retain unknown properties or executable material.
   const ct=c=>c?{wall:c.wall,elapsed:c.elapsed}:null;
-  return {kind:SESSION_KIND,v:1,at:s.at,notes:s.notes.map(sessionNote),doses:s.doses.map(sessionDose),last:s.last,cycle:ct(s.cycle),started:ct(s.started),paused:s.paused}
+  return {kind:SESSION_KIND,v:1,at:s.at,notes:s.notes.map(sessionNote),doses:s.doses.map(sessionDose),last:s.last,cycle:ct(s.cycle),started:ct(s.started),paused:s.paused,trainingPatient:s.trainingPatient?{kg:s.trainingPatient.kg,age:s.trainingPatient.age}:null}
 }
 function downloadSession(){
   const raw=$('sessionExport').value;if(!raw)return;
@@ -1142,11 +1144,11 @@ $('sessionFile').onchange=async()=>{
 };
 function restoreSession(s){
   autoSuspended=true;try{
-  newPatient();rapidNotes=s.notes;rapidNext=rapidNotes.reduce((n,e)=>Math.max(n,e.id+1),1);log=s.doses;lastCodeNote=rapidNotes.find(n=>n.id===s.last)||null;importedTraining=!!(log.length||rapidNotes.length);
+  newPatient();savedTrainingPt=s.trainingPatient||null;if(savedTrainingPt){$('weight').value=String(savedTrainingPt.kg);$('weightUnit').value='kg';$('age').value=String(savedTrainingPt.age);$('ageUnit').value='y';msg('<p class="note">Saved fictional age and weight — verify and tap Set.</p>')}rapidNotes=s.notes;rapidNext=rapidNotes.reduce((n,e)=>Math.max(n,e.id+1),1);log=s.doses;lastCodeNote=rapidNotes.find(n=>n.id===s.last)||null;importedTraining=!!(log.length||rapidNotes.length);
   const wall=Date.now(),mono=performance.now(),gap=Math.max(0,wall-s.at),restore=c=>c?{wall:c.wall,mono:mono-(c.elapsed+gap)}:null;
   cprCycle=restore(s.cycle);cprStarted=restore(s.started);cprPaused=s.paused===null?null:{remaining:s.paused};cprWasDue=false;
   if(cprCycle){$('codeQuick').open=true;$('cprAlert').textContent=cprPaused?'ROSC — rhythm-check timer paused. Code time continues.':'Resumed timer — check the rhythm-check reminder.';cprToken++;if(cprTickId===null)cprTickId=setInterval(syncCpr,250);requestCprWake()}
-  syncCpr();show('log');$('sessionStatus').textContent='Session resumed. Re-enter age and weight if needed. '+(cprCycle?'Running timers include time since save; missed alerts are not replayed. ':'')+(wall<s.at?'Device clock is earlier than save time. Verify elapsed time.':'')
+  syncCpr();show('log');$('sessionStatus').textContent='Session resumed. '+(savedTrainingPt?'Saved fictional age and weight restored; verify and tap Set. ':'Enter age and weight if needed. ')+(cprCycle?'Running timers include time since save; missed alerts are not replayed. ':'')+(wall<s.at?'Device clock is earlier than save time. Verify elapsed time.':'')
   }finally{autoSuspended=false;autoWrite()}
 }
 $('sessionRestore').onclick=()=>{
@@ -1158,79 +1160,140 @@ $('sessionRestore').onclick=()=>{
 $('sessionReplaceDlg').addEventListener('close',()=>{sessionPending=null});
 $('sessionReplaceYes').onclick=()=>{const s=sessionPending;if(!s)return;sessionPending=null;$('sessionReplaceDlg').close();restoreSession(s)};
 
-/* Optional device-local recovery for fictional training sessions only. */
+/* Optional device-local recovery: synchronous journal + IndexedDB backup. */
 const autoKey='ems-v440-fictional-training:'+location.pathname.replace(/index\.html$/,'').replace(/\/+$/,'');
-let autoReady=false,autoEnabled=false,autoBlocked=false,autoSeen=null,autoPending=null,autoSuspended=false;
+const autoDbName='ems-fictional-training-v1',autoStore='sessions';
+let autoReady=false,autoEnabled=true,autoBlocked=false,autoSeen=null,autoPending=null,autoSuspended=false;
+let autoDb=null,autoDbSeen=null,autoLocalOK=true,autoDbOK=false,autoWrites=Promise.resolve(),autoRev=0,autoSig=null,autoCurrent=null,autoPersisted=null,autoPersistRequested=false;
 function autoStatus(message){
-  $('autoToggle').textContent='Auto-save: '+(autoEnabled?(autoBlocked?'Paused':'On'):'Off');
+  $('autoToggle').textContent='Auto-save: '+(autoBlocked?'Paused':autoEnabled?'On':'Off');
   $('autoStatus').textContent=message;
 }
 function autoFault(message){autoBlocked=true;autoStatus(message+' Use Save session for a manual backup.')}
 function autoRead(){return localStorage.getItem(autoKey)}
-function autoWrite(){
-  if(!autoReady||!autoEnabled||autoBlocked||autoSuspended||autoPending)return;
-  try{
-    if(autoRead()!==autoSeen){autoFault('Auto-save paused: another tab changed the saved session.');return}
-    const session=(rapidNotes.length||log.length||cprCycle)?sessionSnapshot():null;
-    const raw=JSON.stringify({kind:'ems-training-autosave',v:1,session});
-    if(raw.length>SESSION_MAX)throw Error('Too large');
-    if(raw!==autoSeen){localStorage.setItem(autoKey,raw);if(autoRead()!==raw)throw Error('Write not verified');autoSeen=raw}
-    autoStatus(session?'Auto-saved on this device.':'Auto-save on; no training session saved yet.');
-  }catch{autoFault('Auto-save unavailable or storage full.')}
+function autoDecode(raw){
+  if(raw===null)return null;
+  const e=JSON.parse(raw);
+  if(!e||e.kind!=='ems-training-autosave'||![1,2].includes(e.v)||!Object.hasOwn(e,'session'))throw Error('Invalid saved session');
+  if(e.v===2&&(!Number.isSafeInteger(e.rev)||e.rev<0||typeof e.enabled!=='boolean'||(!e.enabled&&e.session!==null)))throw Error('Invalid saved session');
+  const session=e.session===null?null:parseSession(JSON.stringify(e.session));
+  return {rev:e.v===2?e.rev:(session?.at??0),enabled:e.v===1||e.enabled,session};
 }
-function initAutosave(){
-  autoReady=true;
-  try{
-    autoSeen=autoRead();
-    if(autoSeen===null){autoStatus('Off by default. Save session still works.');return}
-    autoEnabled=true;
-    const envelope=JSON.parse(autoSeen);
-    if(!(envelope&&envelope.kind==='ems-training-autosave'&&envelope.v===1&&Object.hasOwn(envelope,'session')))throw Error('Invalid');
-    if(envelope.session===null){autoStatus('Auto-save on; no training session saved yet.');return}
-    autoPending=parseSession(JSON.stringify(envelope.session));
-    autoStatus('Saved fictional training session found.');
-    $('autoRecoverDlg').showModal();
-  }catch{autoFault('Saved session could not be read or storage is unavailable.')}
+function autoSignature(s){
+  return JSON.stringify(s&&{notes:s.notes,doses:s.doses,last:s.last,cycle:s.cycle?.wall??null,started:s.started?.wall??null,paused:s.paused,trainingPatient:s.trainingPatient??null});
+}
+function autoDbOpen(){
+  return new Promise((resolve,reject)=>{
+    if(!globalThis.indexedDB){reject(Error('IndexedDB unavailable'));return}
+    let req;try{req=indexedDB.open(autoDbName,1)}catch(e){reject(e);return}
+    let finished=false;
+    const timeout=setTimeout(()=>{finished=true;reject(Error('Storage open timed out'))},1400);
+    req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(autoStore))req.result.createObjectStore(autoStore)};
+    req.onsuccess=()=>{if(finished){req.result.close();return}finished=true;clearTimeout(timeout);resolve(req.result)};
+    req.onerror=req.onblocked=()=>{if(!finished){finished=true;clearTimeout(timeout);reject(Error('Storage unavailable'))}};
+  });
+}
+function autoDbQuery(expected,raw,write){
+  return new Promise((resolve,reject)=>{
+    if(!autoDb){reject(Error('No backup storage'));return}
+    let tx;try{tx=autoDb.transaction(autoStore,write?'readwrite':'readonly')}catch(e){reject(e);return}
+    const store=tx.objectStore(autoStore),get=store.get(autoKey);let result=null,conflict=false;
+    get.onsuccess=()=>{result=get.result??null;if(write){if(result!==expected){conflict=true;tx.abort();return}store.put(raw,autoKey);result=raw}};
+    tx.oncomplete=()=>resolve(result);
+    tx.onabort=tx.onerror=()=>reject(Error(conflict?'conflict':'Backup write unavailable'));
+  });
+}
+function autoStorageStatus(session,localOK,dbOK){
+  if(!localOK&&!dbOK){autoFault('Auto-save unavailable.');return}
+  const where=localOK&&dbOK?'browser + backup':localOK?'browser storage only':'backup storage only';
+  const saving=session?('Saved '+new Date(session.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'})+' · '+session.notes.length+' note(s), '+session.doses.length+' simulated entry(ies) · '+where+'.'):'Auto-save on; no training session saved yet ('+where+').';
+  autoStatus(saving+(autoPersisted===true?' Persistent storage granted.':' Keep a manual backup.'));
+}
+function autoPersist(){
+  if(autoPersistRequested)return;autoPersistRequested=true;
+  try{navigator.storage?.persist?.().then(ok=>{autoPersisted=ok;return autoWrites}).then(()=>{if(autoEnabled&&!autoBlocked&&autoCurrent&&autoPersisted===true)autoStorageStatus(autoCurrent.session,autoLocalOK,autoDbOK)}).catch(()=>{})}catch{}
+}
+function autoWrite(force=false){
+  if(!autoReady||!autoEnabled||autoBlocked||autoSuspended||autoPending)return;
+  let session,raw,sig;try{
+    session=(rapidNotes.length||log.length||cprCycle)?sessionSnapshot():null;
+    sig=autoSignature(session);
+    if(!force&&sig===autoSig)return;
+    if(session)parseSession(JSON.stringify(session));
+    raw=JSON.stringify({kind:'ems-training-autosave',v:2,rev:Math.max(Date.now(),autoRev+1),enabled:true,session});
+    if(raw.length>SESSION_MAX)throw Error('Too large');
+  }catch{autoFault('This session could not be saved.');return}
+  autoCommit(raw,session,sig,true);if(session)autoPersist();
+}
+function autoCommit(raw,session,sig,enabled){
+  let localSaved=false;
+  if(autoLocalOK){
+    try{
+      if(autoRead()!==autoSeen){autoFault('Auto-save paused: another tab changed the saved session.');return}
+      localStorage.setItem(autoKey,raw);
+      if(autoRead()!==raw)throw Error('Write not verified');
+      autoSeen=raw;localSaved=true;
+    }catch{autoLocalOK=false}
+  }
+  const record=autoDecode(raw);autoCurrent=record;autoRev=record.rev;autoSig=sig;
+  const hasBackup=!!autoDb;
+  if(enabled)autoStatus(localSaved?'Saved in browser; checking backup…':'Saving to backup storage…');
+  autoWrites=autoWrites.catch(()=>{}).then(async()=>{
+    let backupSaved=false;
+    if(hasBackup){
+      try{autoDbSeen=await autoDbQuery(autoDbSeen,raw,true);backupSaved=true;autoDbOK=true}
+      catch(e){autoDbOK=false;if(e.message==='conflict'){autoFault('Auto-save paused: another tab changed the backup.');return}}
+    }
+    if(autoCurrent!==record||autoBlocked)return;
+    if(enabled)autoStorageStatus(session,localSaved,backupSaved);
+    else if(localSaved||backupSaved)autoStatus('Auto-save off. Current session stays open.'+((!localSaved||hasBackup&&!backupSaved)?' One storage location could not be cleared; use browser site settings to clear saved copies.':' Saved copies removed.'));
+    else autoFault('Could not remove saved copies.');
+  });
+}
+async function initAutosave(){
+  $('autoToggle').disabled=true;autoStatus('Checking saved training session…');
+  // Read both stores. A valid newer record (including an explicit off/clear
+  // marker) wins, so an old backup can never resurrect intentionally erased notes.
+  let local=null,backup=null,localError=false,backupError=false;
+  try{autoSeen=autoRead();local=autoDecode(autoSeen)}catch{localError=true;autoLocalOK=false}
+  try{autoDb=await autoDbOpen();autoDbSeen=await autoDbQuery(null,null,false);backup=autoDecode(autoDbSeen);autoDbOK=true}catch{backupError=true;autoDbOK=false}
+  autoReady=true;$('autoToggle').disabled=false;
+  if(!local&&!backup){
+    if(localError&&backupError){autoFault('Saved session could not be read or storage is unavailable.');return}
+    if((autoSeen!==null&&localError)||(autoDbSeen!==null&&backupError)){autoFault('A saved session is damaged. Use a manual backup to restore it.');return}
+    autoEnabled=true;autoStatus('Auto-save on by default; no saved session found.');autoWrite(true);return
+  }
+  const e=local&&(!backup||local.rev>=backup.rev)?local:backup;
+  if(local&&backup&&local.rev===backup.rev&&autoSignature(local.session)!==autoSignature(backup.session)){autoFault('Two different saved sessions were found.');return}
+  autoCurrent=e;autoRev=e.rev;autoEnabled=e.enabled;autoSig=autoSignature(e.session);
+  if(!e.enabled){autoStatus('Auto-save off.');return}
+  if(e.session){
+    autoPending=e.session;autoStatus('Saved fictional session found'+(!local&&backup?' in backup storage.':'.'));$('autoRecoverDlg').showModal();
+  }else{autoStorageStatus(null,!!local,!!backup)}
 }
 $('autoToggle').onclick=()=>{
   $('autoConsentTitle').textContent=autoEnabled?'Turn off auto-save?':'Enable auto-save?';
-  $('autoConsentText').textContent=autoEnabled?'Remove this browser’s saved training session? The current session stays open.':'Save fictional training notes, simulated entries and timers in this browser. Do not enter real patient or incident information. Age, weight and calculator inputs are not saved. Other users of this browser may see saved notes. Clearing browser data may erase them.';
-  $('autoConsentYes').textContent=autoEnabled?'Turn off and remove':'Enable auto-save';
-  $('autoConsentDlg').showModal();
+  $('autoConsentText').textContent=autoEnabled?'Remove this browser’s saved training session and backup? The current session stays open.':'Save fictional training notes, simulated entries and timers in this browser. Do not enter real patient or incident information. Confirmed fictional age and weight are saved with a training session. Other calculator inputs are not saved. Other users of this browser may see saved notes. Clearing browser data may erase them.';
+  $('autoConsentYes').textContent=autoEnabled?'Turn off and remove':'Enable auto-save';$('autoConsentDlg').showModal();
 };
 $('autoConsentYes').onclick=()=>{
   $('autoConsentDlg').close();
-  try{
-    if(autoRead()!==autoSeen){autoFault('Auto-save unchanged: another tab changed the saved session. Reload to review it.');return}
-    if(autoEnabled){
-      localStorage.removeItem(autoKey);autoSeen=null;autoEnabled=false;autoBlocked=false;autoPending=null;
-      autoStatus('Auto-save off. Saved copy removed; current session remains open.');
-    }else{
-      autoEnabled=true;autoBlocked=false;autoWrite();
-    }
-  }catch{autoFault('Storage unavailable.')}
+  if(autoBlocked){autoStatus('Auto-save paused. Reload to review the saved session, or use Save session.');return}
+  if(autoEnabled){
+    const raw=JSON.stringify({kind:'ems-training-autosave',v:2,rev:Math.max(Date.now(),autoRev+1),enabled:false,session:null});
+    autoEnabled=false;autoPending=null;autoCommit(raw,null,null,false);
+  }else{autoEnabled=true;autoPersist();autoWrite(true)}
 };
 $('autoRecoverDlg').addEventListener('cancel',e=>e.preventDefault());
-$('autoResume').onclick=()=>{
-  if(!autoPending)return;
-  const s=autoPending;autoPending=null;$('autoRecoverDlg').close();
-  restoreSession(s);
-};
-$('autoDiscard').onclick=()=>{
-  if(autoPending)$('autoDiscardDlg').showModal();
-};
-$('autoDiscardYes').onclick=()=>{
-  $('autoDiscardDlg').close();$('autoRecoverDlg').close();autoPending=null;autoWrite();
-};
-window.addEventListener('pagehide',autoWrite);
+$('autoResume').onclick=()=>{if(!autoPending)return;const s=autoPending;autoPending=null;$('autoRecoverDlg').close();restoreSession(s);autoWrite(true)};
+$('autoDiscard').onclick=()=>{if(autoPending)$('autoDiscardDlg').showModal()};
+$('autoDiscardYes').onclick=()=>{$('autoDiscardDlg').close();$('autoRecoverDlg').close();autoPending=null;autoWrite(true)};
+window.addEventListener('pagehide',()=>autoWrite());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')autoWrite()});
 window.addEventListener('storage',e=>{
-  if((e.key!==null&&e.key!==autoKey)||!autoReady)return;
-  // Reload may deliver an old document's queued storage event. Compare
-  // the actual stored value rather than the historical event payload.
-  try{
-    if(autoRead()!==autoSeen)autoFault('Auto-save paused: another tab changed the saved session. Reload to review it.');
-  }catch{autoFault('Auto-save unavailable or storage full.')}
+  if((e.key!==null&&e.key!==autoKey)||!autoReady||!autoLocalOK)return;
+  try{if(autoRead()!==autoSeen)autoFault('Auto-save paused: another tab changed the saved session.')}
+  catch{autoLocalOK=false;if(!autoDbOK)autoFault('Auto-save unavailable.')}
 });
 
 renderCalls();changed();initAutosave();
