@@ -1225,9 +1225,12 @@ $('autoDiscardYes').onclick=()=>{
 window.addEventListener('pagehide',autoWrite);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')autoWrite()});
 window.addEventListener('storage',e=>{
-  if((e.key===null||e.key===autoKey)&&autoReady&&e.newValue!==autoSeen){
-    autoFault('Auto-save paused: another tab changed the saved session. Reload to review it.');
-  }
+  if((e.key!==null&&e.key!==autoKey)||!autoReady)return;
+  // Reload may deliver an old document's queued storage event. Compare
+  // the actual stored value rather than the historical event payload.
+  try{
+    if(autoRead()!==autoSeen)autoFault('Auto-save paused: another tab changed the saved session. Reload to review it.');
+  }catch{autoFault('Auto-save unavailable or storage full.')}
 });
 
 renderCalls();changed();initAutosave();
