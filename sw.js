@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='v4.7.0';
+const VERSION='v4.7.3';
 const PREFIX='ems-rapid-drug-dose-calculator-shell-';
 const CACHE=PREFIX+VERSION;
 const FILES=['index.html','sw.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png'];
